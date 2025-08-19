@@ -21,7 +21,6 @@ let products = [
 
 const app = express();
 const port = 4001;
-let id = 3;
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -54,12 +53,20 @@ app.get("/products/:id", (req, res) => {
 });
 
 app.post("/products", (req, res) => {
+  let newProductId;
+  let latestProductId = products[products.length - 1]?.id;
+
+  if (latestProductId) {
+    newProductId = latestProductId + 1;
+  } else {
+    newProductId = 1;
+  }
+
   products.push({
-    id: id,
+    id: newProductId,
     ...req.body,
   });
-  id++;
-  console.log(products);
+
   return res.json({
     message: "Product has been created.",
   });
